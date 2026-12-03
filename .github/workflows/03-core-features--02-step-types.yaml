@@ -1,0 +1,20 @@
+name: Step Types
+on:
+  workflow_dispatch:
+jobs:
+  say-hello-inline-bash:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Hello World from inline bash script in GitHub Actions!"
+  say-hello-inline-python:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          print("Hello World from inline python script in GitHub Actions!")
+        shell: python
+  say-hello-action:
+    runs-on: ubuntu-24.04
+    steps:
+       - uses: actions/hello-world-javascript-action@v1
+         with:
+          who-to-greet: "from an action in the GitHub Action marketplace! 👋"
