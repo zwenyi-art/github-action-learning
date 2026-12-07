@@ -1,0 +1,25 @@
+name : Triggering Events and Filtering
+on:
+  push:
+    branches: 
+      # Filter patterns cheat sheet:
+      #   https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions#filter-pattern-cheat-sheet
+     - "example-branch/*"
+  
+  pull_request: 
+    types: [opened, synchronize, reopened]
+    paths: 
+      # include markdown files
+      - "03-core-features/filters/*.md"
+      # Exclude txt files
+      - "!03-core-features/filters/*.txt"
+
+  workflow_dispatch: 
+jobs:
+  echo-event:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Dump full event JSON
+        run: |
+          echo "=== $GITHUB_EVENT_NAME payload ==="
+          cat "$GITHUB_EVENT_PATH"

@@ -1,5 +1,6 @@
 name : Workflows,Jobs and Steps
 on: 
+  #manual trigger
   workflow_dispatch: 
 jobs:
   job-1:
